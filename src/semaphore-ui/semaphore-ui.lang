@@ -1,0 +1,137 @@
+# ============================================================
+# Multilingual file for the Semaphore UI TOS 7 Docker application.
+# File name MUST be: semaphore-ui.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+[zh-cn]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI 是运行在您的 TerraMaster NAS 上的自动化 Web 界面，全部在单个容器内，可运行 Ansible、Terraform/OpenTofu、Bash 和 Python 任务。基于官方 Semaphore UI Community Docker Hub 容器镜像打包（MIT 社区版；不含 Pro/Enterprise 功能）。使用内嵌 SQLite 数据库，无需外部数据库；任务在本容器内运行，可从此处访问您的局域网主机。使用 admin 登录，初始密码在首次启动时生成并保存为应用数据文件夹中的 .password 文件；登录后请在界面中修改密码。未打包任何凭据。它使用明文 HTTP 并保存您的自动化凭据、SSH 密钥和机密，请仅在可信局域网中使用，切勿暴露到互联网。首次下载约 333 MB。"
+
+[zh-hk]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI 是運行在您的 TerraMaster NAS 上的自動化 Web 介面，全部在單個容器內，可執行 Ansible、Terraform/OpenTofu、Bash 和 Python 任務。基於官方 Semaphore UI Community Docker Hub 容器映像打包（MIT 社區版；不含 Pro/Enterprise 功能）。使用內嵌 SQLite 資料庫，無需外部資料庫；任務在本容器內執行，可從此處存取您的區域網路主機。使用 admin 登入，初始密碼在首次啟動時生成並保存為應用程式資料夾中的 .password 檔案；登入後請在介面中修改密碼。未打包任何憑據。它使用明文 HTTP 並保存您的自動化憑據、SSH 金鑰和機密，請僅在可信區域網路中使用，切勿暴露到網際網路。首次下載約 333 MB。"
+
+[en-us]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI is a web interface for automation on your TerraMaster NAS, in a single container, for running Ansible, Terraform/OpenTofu, Bash and Python tasks. Packaged from the official Semaphore UI Community Docker Hub container image (MIT Community edition; Pro/Enterprise features are not included). It uses an embedded SQLite database, so no external database is needed; tasks run inside this container and can reach your LAN hosts from here. Sign in as admin with the initial password generated on first start and saved as .password in the app data folder; change the password in the UI after signing in. No credential is packaged. It serves plain HTTP and holds your automation credentials, SSH keys and secrets, so use it only on a trusted LAN and never expose it to the internet. First download about 333 MB."
+
+[ko-kr]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI는 TerraMaster NAS에서 단일 컨테이너로 실행되는 자동화 웹 인터페이스로, Ansible, Terraform/OpenTofu, Bash, Python 작업을 실행할 수 있습니다. 공식 Semaphore UI Community Docker Hub 컨테이너 이미지(MIT 커뮤니티 에디션, Pro/Enterprise 기능 미포함)로 패키징되었습니다. 내장 SQLite 데이터베이스를 사용하므로 외부 데이터베이스가 필요 없으며, 작업은 이 컨테이너 안에서 실행되어 LAN 호스트에 접근할 수 있습니다. admin으로 로그인하며 초기 비밀번호는 첫 시작 시 생성되어 앱 데이터 폴더의 .password 파일에 저장됩니다. 로그인 후 UI에서 비밀번호를 변경하십시오. 패키징된 자격 증명은 없습니다. 평문 HTTP로 제공되며 자동화 자격 증명, SSH 키, 비밀을 보관하므로 신뢰할 수 있는 LAN에서만 사용하고 인터넷에 노출하지 마십시오. 첫 다운로드는 약 333 MB입니다."
+
+[ja-jp]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI は TerraMaster NAS 上の単一コンテナで動く自動化 Web インターフェースで、Ansible、Terraform/OpenTofu、Bash、Python のタスクを実行できます。公式 Semaphore UI Community Docker Hub コンテナイメージ（MIT コミュニティ版。Pro/Enterprise 機能は含まれません）でパッケージングされています。内蔵 SQLite データベースを使うため外部データベースは不要で、タスクはこのコンテナ内で実行され、ここから LAN 内のホストへ到達できます。admin でログインし、初期パスワードは初回起動時に生成されアプリデータフォルダの .password に保存されます。ログイン後に UI でパスワードを変更してください。認証情報は同梱されていません。平文 HTTP で自動化の認証情報・SSH 鍵・シークレットを保持するため、信頼できる LAN のみで使用し、インターネットに公開しないでください。初回ダウンロードは約 333 MB です。"
+
+[de-de]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI ist eine Weboberfläche für Automatisierung auf Ihrem TerraMaster NAS, in einem einzigen Container, zum Ausführen von Ansible-, Terraform/OpenTofu-, Bash- und Python-Aufgaben. Gepackt aus dem offiziellen Semaphore UI Community Container-Image von Docker Hub (MIT Community Edition; Pro/Enterprise-Funktionen sind nicht enthalten). Es nutzt eine eingebettete SQLite-Datenbank, sodass keine externe Datenbank nötig ist; Aufgaben laufen in diesem Container und können von hier Ihre LAN-Hosts erreichen. Melden Sie sich als admin mit dem beim ersten Start generierten Anfangspasswort an, das als .password im App-Datenordner gespeichert wird; ändern Sie das Passwort danach in der Oberfläche. Es sind keine Zugangsdaten enthalten. Es nutzt unverschlüsseltes HTTP und verwahrt Ihre Automatisierungs-Zugangsdaten, SSH-Schlüssel und Geheimnisse, verwenden Sie es daher nur in einem vertrauenswürdigen LAN und stellen Sie es niemals ins Internet. Erster Download etwa 333 MB."
+
+[fr-fr]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI est une interface web d'automatisation sur votre NAS TerraMaster, dans un seul conteneur, pour exécuter des tâches Ansible, Terraform/OpenTofu, Bash et Python. Empaqueté à partir de l'image de conteneur officielle Semaphore UI Community sur Docker Hub (édition Community MIT ; les fonctions Pro/Enterprise ne sont pas incluses). Il utilise une base SQLite embarquée, aucune base externe n'est donc requise ; les tâches s'exécutent dans ce conteneur et peuvent atteindre vos hôtes LAN depuis ici. Connectez-vous en tant qu'admin avec le mot de passe initial généré au premier démarrage et enregistré sous .password dans le dossier de données de l'application ; changez ensuite le mot de passe dans l'interface. Aucun identifiant n'est inclus. Il sert en HTTP en clair et conserve vos identifiants d'automatisation, clés SSH et secrets : utilisez-le uniquement sur un LAN de confiance et ne l'exposez jamais à internet. Premier téléchargement environ 333 Mo."
+
+[it-it]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI è un'interfaccia web di automazione sul tuo NAS TerraMaster, in un singolo container, per eseguire attività Ansible, Terraform/OpenTofu, Bash e Python. Confezionato dall'immagine container ufficiale Semaphore UI Community su Docker Hub (edizione Community MIT; le funzioni Pro/Enterprise non sono incluse). Usa un database SQLite incorporato, quindi non serve un database esterno; le attività vengono eseguite in questo container e da qui possono raggiungere gli host della tua LAN. Accedi come admin con la password iniziale generata al primo avvio e salvata come .password nella cartella dati dell'app; poi cambia la password nell'interfaccia. Nessuna credenziale è inclusa. Serve HTTP in chiaro e custodisce credenziali di automazione, chiavi SSH e segreti: usalo solo su una LAN fidata e non esporlo mai a internet. Primo download circa 333 MB."
+
+[es-es]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI es una interfaz web de automatización en su NAS TerraMaster, en un solo contenedor, para ejecutar tareas de Ansible, Terraform/OpenTofu, Bash y Python. Empaquetado desde la imagen de contenedor oficial Semaphore UI Community en Docker Hub (edición Community MIT; no incluye funciones Pro/Enterprise). Usa una base de datos SQLite integrada, por lo que no necesita una base externa; las tareas se ejecutan dentro de este contenedor y desde aquí pueden llegar a sus hosts de la LAN. Inicie sesión como admin con la contraseña inicial generada en el primer inicio y guardada como .password en la carpeta de datos de la aplicación; después cambie la contraseña en la interfaz. No se incluye ninguna credencial. Sirve HTTP sin cifrar y guarda sus credenciales de automatización, claves SSH y secretos: úselo solo en una LAN de confianza y nunca lo exponga a internet. Primera descarga de unos 333 MB."
+
+[hu-hu]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "A Semaphore UI egy automatizálási webfelület a TerraMaster NAS-án, egyetlen konténerben, Ansible-, Terraform/OpenTofu-, Bash- és Python-feladatok futtatásához. A hivatalos Semaphore UI Community Docker Hub konténerképből csomagolva (MIT Community kiadás; a Pro/Enterprise funkciók nincsenek benne). Beágyazott SQLite adatbázist használ, így külső adatbázis nem szükséges; a feladatok ebben a konténerben futnak, és innen elérhetik a LAN-gazdagépeit. Jelentkezzen be adminként az első indításkor generált, az alkalmazás adatkönyvtárában .password néven mentett kezdeti jelszóval; bejelentkezés után változtassa meg a jelszót a felületen. Hitelesítő adat nincs csomagolva. Titkosítatlan HTTP-t szolgál ki, és automatizálási hitelesítő adatait, SSH-kulcsait és titkait őrzi, ezért csak megbízható LAN-on használja, és soha ne tegye ki az internetre. Első letöltés körülbelül 333 MB."
+
+[pl-pl]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI to internetowy interfejs automatyzacji na Twoim NAS TerraMaster, w jednym kontenerze, do uruchamiania zadań Ansible, Terraform/OpenTofu, Bash i Python. Spakowany z oficjalnego obrazu kontenera Semaphore UI Community w Docker Hub (edycja Community MIT; funkcje Pro/Enterprise nie są dołączone). Używa wbudowanej bazy SQLite, więc zewnętrzna baza nie jest potrzebna; zadania działają w tym kontenerze i stąd mogą osiągać hosty w Twojej sieci LAN. Zaloguj się jako admin hasłem początkowym wygenerowanym przy pierwszym uruchomieniu i zapisanym jako .password w folderze danych aplikacji; po zalogowaniu zmień hasło w interfejsie. Żadne dane logowania nie są dołączone. Serwuje zwykły HTTP i przechowuje Twoje dane automatyzacji, klucze SSH i sekrety, więc używaj go tylko w zaufanej sieci LAN i nigdy nie wystawiaj do internetu. Pierwsze pobranie około 333 MB."
+
+[tr-tr]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI, TerraMaster NAS'ınızda tek bir kapsayıcı içinde Ansible, Terraform/OpenTofu, Bash ve Python görevleri çalıştırmak için bir otomasyon web arayüzüdür. Resmi Semaphore UI Community Docker Hub kapsayıcı görüntüsünden paketlenmiştir (MIT Community sürümü; Pro/Enterprise özellikleri dahil değildir). Gömülü bir SQLite veritabanı kullanır, bu yüzden harici veritabanı gerekmez; görevler bu kapsayıcının içinde çalışır ve buradan LAN ana bilgisayarlarınıza ulaşabilir. İlk başlatmada oluşturulan ve uygulama veri klasöründe .password olarak kaydedilen başlangıç parolasıyla admin olarak oturum açın; oturum açtıktan sonra parolayı arayüzden değiştirin. Hiçbir kimlik bilgisi paketlenmemiştir. Düz HTTP sunar ve otomasyon kimlik bilgilerinizi, SSH anahtarlarınızı ve sırlarınızı tutar; bu yüzden yalnızca güvenilir bir LAN'da kullanın ve asla internete açmayın. İlk indirme yaklaşık 333 MB."
+
+[ru-ru]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI — веб-интерфейс автоматизации на вашем NAS TerraMaster, в одном контейнере, для запуска задач Ansible, Terraform/OpenTofu, Bash и Python. Упаковано из официального образа контейнера Semaphore UI Community на Docker Hub (редакция Community MIT; функции Pro/Enterprise не включены). Использует встроенную базу SQLite, поэтому внешняя база не нужна; задачи выполняются внутри этого контейнера и отсюда могут достигать хостов вашей LAN. Войдите как admin с начальным паролем, сгенерированным при первом запуске и сохранённым как .password в папке данных приложения; после входа смените пароль в интерфейсе. Никакие учётные данные не упакованы. Работает по открытому HTTP и хранит ваши учётные данные автоматизации, SSH-ключи и секреты, поэтому используйте только в доверенной LAN и никогда не открывайте в интернет. Первая загрузка около 333 МБ."
+
+[pt-pt]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "O Semaphore UI é uma interface web de automação no seu NAS TerraMaster, num único contentor, para executar tarefas Ansible, Terraform/OpenTofu, Bash e Python. Empacotado a partir da imagem de contentor oficial Semaphore UI Community no Docker Hub (edição Community MIT; as funções Pro/Enterprise não estão incluídas). Usa uma base de dados SQLite incorporada, pelo que não é necessária uma base externa; as tarefas correm dentro deste contentor e daqui podem alcançar os seus anfitriões LAN. Inicie sessão como admin com a palavra-passe inicial gerada no primeiro arranque e guardada como .password na pasta de dados da aplicação; depois altere a palavra-passe na interface. Nenhuma credencial está incluída. Serve HTTP simples e guarda as suas credenciais de automação, chaves SSH e segredos: use-o apenas numa LAN de confiança e nunca o exponha à internet. Primeira transferência de cerca de 333 MB."
+
+[cs-cz]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI je webové rozhraní pro automatizaci na vašem NAS TerraMaster, v jediném kontejneru, pro spouštění úloh Ansible, Terraform/OpenTofu, Bash a Python. Zabaleno z oficiálního kontejnerového obrazu Semaphore UI Community na Docker Hub (edice Community MIT; funkce Pro/Enterprise nejsou součástí). Používá vestavěnou databázi SQLite, takže externí databáze není potřeba; úlohy běží v tomto kontejneru a odtud mohou dosáhnout na vaše hostitele v LAN. Přihlaste se jako admin počátečním heslem vygenerovaným při prvním spuštění a uloženým jako .password ve složce dat aplikace; po přihlášení heslo v rozhraní změňte. Žádné přihlašovací údaje nejsou zabaleny. Slouží přes nešifrované HTTP a uchovává vaše automatizační údaje, SSH klíče a tajemství, proto jej používejte pouze v důvěryhodné LAN a nikdy jej nevystavujte internetu. První stažení asi 333 MB."
+
+[da-dk]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI er en webgrænseflade til automatisering på din TerraMaster NAS, i en enkelt container, til at køre Ansible-, Terraform/OpenTofu-, Bash- og Python-opgaver. Pakket fra det officielle Semaphore UI Community container-image på Docker Hub (MIT Community-udgave; Pro/Enterprise-funktioner er ikke inkluderet). Den bruger en indlejret SQLite-database, så ingen ekstern database er nødvendig; opgaver kører inde i denne container og kan herfra nå dine LAN-værter. Log ind som admin med den indledende adgangskode, der genereres ved første start og gemmes som .password i appens datamappe; skift adgangskoden i grænsefladen efter login. Ingen legitimationsoplysninger er pakket. Den serverer almindelig HTTP og opbevarer dine automatiseringslegitimationer, SSH-nøgler og hemmeligheder, så brug den kun på et betroet LAN og udstil den aldrig på internettet. Første download cirka 333 MB."
+
+[nl-nl]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI is een webinterface voor automatisering op uw TerraMaster NAS, in één container, voor het uitvoeren van Ansible-, Terraform/OpenTofu-, Bash- en Python-taken. Verpakt vanuit de officiële Semaphore UI Community container-image op Docker Hub (MIT Community-editie; Pro/Enterprise-functies zijn niet inbegrepen). Het gebruikt een ingebedde SQLite-database, dus geen externe database nodig; taken draaien in deze container en kunnen vanaf hier uw LAN-hosts bereiken. Meld u aan als admin met het initiële wachtwoord dat bij de eerste start wordt gegenereerd en als .password in de app-datamap wordt opgeslagen; wijzig het wachtwoord daarna in de interface. Er zijn geen inloggegevens verpakt. Het serveert onversleuteld HTTP en bewaart uw automatiseringsgegevens, SSH-sleutels en geheimen: gebruik het alleen op een vertrouwd LAN en stel het nooit bloot aan internet. Eerste download ongeveer 333 MB."
+
+[nb-no]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI er et webgrensesnitt for automatisering på TerraMaster NAS-en din, i én container, for å kjøre Ansible-, Terraform/OpenTofu-, Bash- og Python-oppgaver. Pakket fra det offisielle Semaphore UI Community container-bildet på Docker Hub (MIT Community-utgave; Pro/Enterprise-funksjoner er ikke inkludert). Den bruker en innebygd SQLite-database, så ingen ekstern database er nødvendig; oppgaver kjører inne i denne containeren og kan herfra nå LAN-vertene dine. Logg inn som admin med det innledende passordet som genereres ved første start og lagres som .password i appens datamappe; bytt passord i grensesnittet etter innlogging. Ingen legitimasjon er pakket. Den serverer vanlig HTTP og oppbevarer automatiseringslegitimasjonen, SSH-nøklene og hemmelighetene dine, så bruk den bare på et betrodd LAN og eksponer den aldri mot internett. Første nedlasting cirka 333 MB."
+
+[sv-se]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI är ett webbgränssnitt för automatisering på din TerraMaster NAS, i en enda container, för att köra Ansible-, Terraform/OpenTofu-, Bash- och Python-uppgifter. Paketerat från den officiella Semaphore UI Community container-avbilden på Docker Hub (MIT Community-utgåva; Pro/Enterprise-funktioner ingår inte). Den använder en inbäddad SQLite-databas, så ingen extern databas behövs; uppgifter körs inne i den här containern och kan härifrån nå dina LAN-värdar. Logga in som admin med det initiala lösenordet som genereras vid första start och sparas som .password i appens datamapp; byt lösenord i gränssnittet efter inloggning. Inga inloggningsuppgifter är paketerade. Den serverar vanlig HTTP och förvarar dina automatiseringsuppgifter, SSH-nycklar och hemligheter, så använd den bara på ett betrott LAN och exponera den aldrig mot internet. Första nedladdning cirka 333 MB."
+
+[el-gr]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Το Semaphore UI είναι μια διεπαφή ιστού αυτοματισμού στο TerraMaster NAS σας, σε ένα μόνο κοντέινερ, για την εκτέλεση εργασιών Ansible, Terraform/OpenTofu, Bash και Python. Συσκευασμένο από την επίσημη εικόνα κοντέινερ Semaphore UI Community στο Docker Hub (έκδοση Community MIT· οι λειτουργίες Pro/Enterprise δεν περιλαμβάνονται). Χρησιμοποιεί ενσωματωμένη βάση SQLite, οπότε δεν χρειάζεται εξωτερική βάση· οι εργασίες εκτελούνται μέσα σε αυτό το κοντέινερ και από εδώ μπορούν να φτάσουν τους κεντρικούς υπολογιστές LAN σας. Συνδεθείτε ως admin με τον αρχικό κωδικό που δημιουργείται στην πρώτη εκκίνηση και αποθηκεύεται ως .password στον φάκελο δεδομένων της εφαρμογής· αλλάξτε τον κωδικό στη διεπαφή μετά τη σύνδεση. Κανένα διαπιστευτήριο δεν είναι συσκευασμένο. Εξυπηρετεί απλό HTTP και φυλάσσει τα διαπιστευτήρια αυτοματισμού, τα κλειδιά SSH και τα μυστικά σας, οπότε χρησιμοποιήστε το μόνο σε αξιόπιστο LAN και μην το εκθέτετε ποτέ στο διαδίκτυο. Πρώτη λήψη περίπου 333 MB."
+
+[ro-ro]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI este o interfață web de automatizare pe NAS-ul dvs. TerraMaster, într-un singur container, pentru rularea sarcinilor Ansible, Terraform/OpenTofu, Bash și Python. Ambalat din imaginea oficială de container Semaphore UI Community de pe Docker Hub (ediția Community MIT; funcțiile Pro/Enterprise nu sunt incluse). Folosește o bază de date SQLite încorporată, deci nu este nevoie de o bază externă; sarcinile rulează în acest container și de aici pot ajunge la gazdele din LAN-ul dvs. Autentificați-vă ca admin cu parola inițială generată la prima pornire și salvată ca .password în folderul de date al aplicației; schimbați parola în interfață după autentificare. Nicio acreditare nu este ambalată. Servește HTTP simplu și păstrează acreditările de automatizare, cheile SSH și secretele dvs.: folosiți-l doar într-un LAN de încredere și nu-l expuneți niciodată la internet. Prima descărcare aproximativ 333 MB."
+
+[th-th]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI เป็นอินเทอร์เฟซเว็บสำหรับระบบอัตโนมัติบน TerraMaster NAS ของคุณ ในคอนเทนเนอร์เดียว สำหรับเรียกใช้งาน Ansible, Terraform/OpenTofu, Bash และ Python บรรจุจากอิมเมจคอนเทนเนอร์ทางการ Semaphore UI Community บน Docker Hub (รุ่น Community MIT; ไม่รวมฟีเจอร์ Pro/Enterprise) ใช้ฐานข้อมูล SQLite ในตัว จึงไม่ต้องใช้ฐานข้อมูลภายนอก งานจะทำงานภายในคอนเทนเนอร์นี้และจากที่นี่สามารถเข้าถึงโฮสต์ใน LAN ของคุณได้ ลงชื่อเข้าใช้เป็น admin ด้วยรหัสผ่านเริ่มต้นที่สร้างในการเริ่มครั้งแรกและบันทึกเป็น .password ในโฟลเดอร์ข้อมูลแอป จากนั้นเปลี่ยนรหัสผ่านในอินเทอร์เฟซ ไม่มีข้อมูลประจำตัวบรรจุมาด้วย ให้บริการผ่าน HTTP ธรรมดาและเก็บข้อมูลประจำตัวระบบอัตโนมัติ คีย์ SSH และความลับของคุณ จึงใช้เฉพาะใน LAN ที่เชื่อถือได้และอย่าเปิดสู่อินเทอร์เน็ตเด็ดขาด ดาวน์โหลดครั้งแรกประมาณ 333 MB"
+
+[vi-vn]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI là giao diện web tự động hóa trên NAS TerraMaster của bạn, trong một container duy nhất, để chạy các tác vụ Ansible, Terraform/OpenTofu, Bash và Python. Được đóng gói từ image container chính thức Semaphore UI Community trên Docker Hub (bản Community MIT; không bao gồm tính năng Pro/Enterprise). Nó dùng cơ sở dữ liệu SQLite nhúng nên không cần cơ sở dữ liệu bên ngoài; các tác vụ chạy bên trong container này và từ đây có thể tới các máy chủ LAN của bạn. Đăng nhập với tên admin bằng mật khẩu ban đầu được tạo khi khởi động lần đầu và lưu thành .password trong thư mục dữ liệu ứng dụng; sau khi đăng nhập hãy đổi mật khẩu trong giao diện. Không có thông tin đăng nhập nào được đóng gói. Nó phục vụ HTTP thuần và lưu giữ thông tin tự động hóa, khóa SSH và bí mật của bạn, vì vậy chỉ dùng trên LAN đáng tin cậy và không bao giờ phơi bày ra internet. Lần tải đầu khoảng 333 MB."
+
+[id-id]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI adalah antarmuka web otomatisasi di NAS TerraMaster Anda, dalam satu kontainer, untuk menjalankan tugas Ansible, Terraform/OpenTofu, Bash, dan Python. Dikemas dari image kontainer resmi Semaphore UI Community di Docker Hub (edisi Community MIT; fitur Pro/Enterprise tidak termasuk). Ia menggunakan database SQLite tertanam, jadi tidak perlu database eksternal; tugas berjalan di dalam kontainer ini dan dari sini dapat menjangkau host LAN Anda. Masuk sebagai admin dengan kata sandi awal yang dibuat saat pertama kali dimulai dan disimpan sebagai .password di folder data aplikasi; ubah kata sandi di antarmuka setelah masuk. Tidak ada kredensial yang dikemas. Ia menyajikan HTTP biasa dan menyimpan kredensial otomatisasi, kunci SSH, dan rahasia Anda, jadi gunakan hanya di LAN tepercaya dan jangan pernah mengeksposnya ke internet. Unduhan pertama sekitar 333 MB."
+
+[ar-sa]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI هي واجهة ويب للأتمتة على جهاز TerraMaster NAS الخاص بك، في حاوية واحدة، لتشغيل مهام Ansible وTerraform/OpenTofu وBash وPython. مُعبأة من صورة الحاوية الرسمية Semaphore UI Community على Docker Hub (إصدار Community MIT؛ ميزات Pro/Enterprise غير مشمولة). تستخدم قاعدة بيانات SQLite مدمجة، فلا حاجة لقاعدة خارجية؛ تعمل المهام داخل هذه الحاوية ويمكنها من هنا الوصول إلى مضيفي شبكتك المحلية. سجّل الدخول باسم admin بكلمة المرور الأولية التي تُنشأ عند أول تشغيل وتُحفظ باسم .password في مجلد بيانات التطبيق؛ ثم غيّر كلمة المرور في الواجهة بعد تسجيل الدخول. لا توجد بيانات اعتماد مُعبأة. تعمل عبر HTTP عادي وتحفظ بيانات اعتماد الأتمتة ومفاتيح SSH وأسرارك، لذا استخدمها فقط على شبكة محلية موثوقة ولا تعرضها أبدًا للإنترنت. التنزيل الأول نحو 333 ميغابايت."
+
+[he-il]
+name = "Semaphore UI"
+auth = "__PUBLISHER__"
+descript = "Semaphore UI הוא ממשק אינטרנט לאוטומציה ב-TerraMaster NAS שלך, במיכל אחד, להרצת משימות Ansible, Terraform/OpenTofu, Bash ו-Python. נארז מתמונת המיכל הרשמית Semaphore UI Community ב-Docker Hub (מהדורת Community MIT; תכונות Pro/Enterprise אינן כלולות). הוא משתמש במסד נתונים SQLite מובנה, כך שאין צורך במסד חיצוני; המשימות רצות בתוך מיכל זה ומכאן יכולות להגיע למארחי ה-LAN שלך. היכנס כ-admin עם הסיסמה הראשונית שנוצרת בהפעלה הראשונה ונשמרת כ-.password בתיקיית נתוני האפליקציה; שנה את הסיסמה בממשק לאחר הכניסה. לא נארזו פרטי התחברות. הוא מגיש HTTP רגיל ושומר את פרטי האוטומציה, מפתחות SSH והסודות שלך, לכן השתמש בו רק ב-LAN מהימן ולעולם אל תחשוף אותו לאינטרנט. ההורדה הראשונה כ-333 MB."

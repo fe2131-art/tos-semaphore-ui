@@ -1,0 +1,103 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Official Semaphore UI Community image
+    # (semaphoreui/semaphore-community on Docker Hub,
+    # built by the project's own community_release
+    # workflow from the public MIT source; the
+    # semaphoreui/semaphore image is the separate
+    # Pro/Enterprise build and is NOT used here),
+    # version-pinned to v2.20.24 for amd64 and arm64
+    # (verified from the registry index), not latest.
+    image: semaphoreui/semaphore-community:v2.20.24
+    container_name: __APP_ID__
+    restart: unless-stopped
+    volumes:
+      # /var/lib/semaphore holds the embedded SQLite
+      # database (database.sqlite), the generated
+      # config (config/config.json), the generated
+      # initial admin password (.password) and the
+      # generated access-key encryption key
+      # (.access_key_encryption). Mounting the TOS
+      # data folder keeps them across restarts and
+      # upgrades. An empty folder is safe: the
+      # command below seeds the secret files and the
+      # image's own server-wrapper runs the first-run
+      # setup (verified live). No external database
+      # is needed; tasks run inside this container
+      # and can reach your LAN hosts from here (see
+      # the .lang).
+      - /Volume1/DockerAppData/__APP_ID__/data:/var/lib/semaphore
+    # Web UI port only (3000 inside the container):
+    # the automation UI and its API are served from
+    # this one port.
+    ports:
+      - "18181:3000"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      # Embedded SQLite database in the data folder;
+      # no external database server is required.
+      - SEMAPHORE_DB_DIALECT=sqlite
+      - SEMAPHORE_DB_PATH=/var/lib/semaphore
+      # Keep the generated config.json inside the
+      # data folder instead of /etc/semaphore so it
+      # survives restarts and upgrades.
+      - SEMAPHORE_CONFIG_PATH=/var/lib/semaphore/config
+      # Initial administrator created by the image's
+      # first-run setup. The password is generated
+      # per installation by the command below; no
+      # credential is packaged.
+      - SEMAPHORE_ADMIN=admin
+      - SEMAPHORE_ADMIN_EMAIL=admin@localhost
+      - SEMAPHORE_ADMIN_NAME=Semaphore Admin
+    # user: "0:0" is DELIBERATE, same shape as
+    # Kafbat UI / GoCD Server. The image runs as
+    # UID 1001 by design and has no setup step that
+    # chowns /var/lib/semaphore, so a TOS data
+    # folder created root-owned would make the
+    # database, config and generated secret files
+    # unwritable and the container would fail on
+    # first boot. Running as root only affects file
+    # ownership inside the mounted data folder and
+    # the user tasks execute as inside the
+    # container.
+    user: "0:0"
+    # No credential is packaged. Semaphore needs an
+    # initial admin password and a 32-byte
+    # access-key encryption key at first-run setup,
+    # and the upstream examples use known fixed
+    # values, so this command generates both at
+    # random on first start, saves them in the TOS
+    # data folder (mode 600) and exports them; on
+    # later starts it reuses those files. The
+    # .password file holds the INITIAL admin
+    # password: change the password in the UI after
+    # signing in (editing the file afterwards does
+    # not change the account). It then execs the
+    # image's own server-wrapper unchanged.
+    command: ["sh", "-c", "mkdir -p /var/lib/semaphore/config; if [ ! -s /var/lib/semaphore/.password ]; then head -c 18 /dev/urandom | od -An -tx1 | tr -d ' \n' > /var/lib/semaphore/.password && chmod 600 /var/lib/semaphore/.password; fi; if [ ! -s /var/lib/semaphore/.access_key_encryption ]; then head -c 32 /dev/urandom | base64 | tr -d '\n' > /var/lib/semaphore/.access_key_encryption && chmod 600 /var/lib/semaphore/.access_key_encryption; fi; SEMAPHORE_ADMIN_PASSWORD=$(cat /var/lib/semaphore/.password) SEMAPHORE_ACCESS_KEY_ENCRYPTION=$(cat /var/lib/semaphore/.access_key_encryption) exec /usr/local/bin/server-wrapper"]
+    # The connection is plain HTTP and Semaphore UI
+    # holds your automation credentials, SSH keys
+    # and secrets, so use it only on a trusted LAN
+    # and never expose it to the internet (see the
+    # .lang, disclosed in all 26 languages).
+    healthcheck:
+      # The image ships no HEALTHCHECK, so the
+      # compose probes the upstream /api/ping
+      # endpoint with the image's wget; it answers
+      # once the server is up, before any login.
+      # Proxy variables are unset first so the probe
+      # always goes directly to loopback. Verified
+      # live: exit 0 against the running server,
+      # exit 1 against a wrong port.
+      test: ["CMD-SHELL", "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; wget -q -O /dev/null http://127.0.0.1:3000/api/ping || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+x-app-meta:
+  web:
+    port: 18181
+    protocol: http
