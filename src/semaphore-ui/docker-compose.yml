@@ -13,21 +13,21 @@ services:
     image: semaphoreui/semaphore-community:v2.20.24
     container_name: __APP_ID__
     restart: unless-stopped
+    # /var/lib/semaphore holds the embedded SQLite
+    # database (database.sqlite), the generated
+    # config (config/config.json), the generated
+    # initial admin password (.password) and the
+    # generated access-key encryption key
+    # (.access_key_encryption). Mounting the TOS
+    # data folder keeps them across restarts and
+    # upgrades. An empty folder is safe: the
+    # command below seeds the secret files and the
+    # image's own server-wrapper runs the first-run
+    # setup (verified live). No external database
+    # is needed; tasks run inside this container
+    # and can reach your LAN hosts from here (see
+    # the .lang).
     volumes:
-      # /var/lib/semaphore holds the embedded SQLite
-      # database (database.sqlite), the generated
-      # config (config/config.json), the generated
-      # initial admin password (.password) and the
-      # generated access-key encryption key
-      # (.access_key_encryption). Mounting the TOS
-      # data folder keeps them across restarts and
-      # upgrades. An empty folder is safe: the
-      # command below seeds the secret files and the
-      # image's own server-wrapper runs the first-run
-      # setup (verified live). No external database
-      # is needed; tasks run inside this container
-      # and can reach your LAN hosts from here (see
-      # the .lang).
       - /Volume1/DockerAppData/__APP_ID__/data:/var/lib/semaphore
     # Web UI port only (3000 inside the container):
     # the automation UI and its API are served from
@@ -51,18 +51,13 @@ services:
       - SEMAPHORE_ADMIN=admin
       - SEMAPHORE_ADMIN_EMAIL=admin@localhost
       - SEMAPHORE_ADMIN_NAME=Semaphore Admin
-    # user: "0:0" is DELIBERATE, same shape as
-    # Kafbat UI / GoCD Server. The image runs as
-    # UID 1001 by design and has no setup step that
-    # chowns /var/lib/semaphore, so a TOS data
-    # folder created root-owned would make the
-    # database, config and generated secret files
-    # unwritable and the container would fail on
-    # first boot. Running as root only affects file
-    # ownership inside the mounted data folder and
-    # the user tasks execute as inside the
-    # container.
-    user: "0:0"
+    # V1 fix 2026-12-14: the image runs as UID 1001
+    # by design and has no setup step that chowns
+    # /var/lib/semaphore. The TOS installer chowns
+    # the data folder to this user, so the database,
+    # config and generated secret files stay writable
+    # without root.
+    user: "1001:1001"
     # No credential is packaged. Semaphore needs an
     # initial admin password and a 32-byte
     # access-key encryption key at first-run setup,
